@@ -16,6 +16,15 @@ noted in each file's header. Where the implementation differs from common
 practice, the spec says so explicitly rather than describing an idealized
 version.
 
+## Companion repositories
+
+- **[`vant-crypto`](https://github.com/kris-WoowSocial/vant-crypto)** — the
+  cryptographic implementation itself: the Dart source for identity,
+  ratchets, envelopes, sealed sender, groups, calls, and media encryption,
+  extracted from the shipping app with its test suite (89 tests, all
+  passing). This spec describes what that code does; the code is the
+  ground truth.
+
 ## What is here
 
 | Document | Contents |
