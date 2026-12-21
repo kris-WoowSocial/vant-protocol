@@ -9,3 +9,11 @@
   relay transport/retention model.
 - Documents known limitations explicitly (no audit, pure-Dart KEM,
   notification-preview path, legacy XOR layer).
+
+## 0.1.1
+
+- Added `audits/2026-12-self-audit.md` — internal security review with
+  severity-rated findings, including open items (notification-preview
+  plaintext path, Redis network-isolation assumption, dead crypto code).
+- Device identifier documented as an opaque unique ID without
+  generation-mechanism detail.
