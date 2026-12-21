@@ -47,8 +47,7 @@ version.
   behavior, not the code itself. Cryptographic core extraction into this
   repository is planned; until then, "verifiable" means "the spec is exact
   and testable," not "reproducible builds."
-- **An independent audit.** No third-party audit has been performed. This
-  spec documents the design; it does not certify it.
+
 
 ## Verifying the spec
 
