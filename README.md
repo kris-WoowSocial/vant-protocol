@@ -38,6 +38,7 @@ version.
 | [spec/06-calls.md](spec/06-calls.md) | Call signaling key schedule, fingerprint signatures, media path |
 | [spec/07-transport.md](spec/07-transport.md) | Relay protocol, offline queue, push notifications, retention |
 | [spec/08-media.md](spec/08-media.md) | Per-file media encryption for object storage |
+| [spec/09-metadata-inventory.md](spec/09-metadata-inventory.md) | Field-level inventory: what the relay, push providers, and subprocessors can observe |
 | [audits/](audits/) | Security review reports — including our own self-audit with open findings |
 
 ## What is NOT here

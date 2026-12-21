@@ -17,3 +17,8 @@
   plaintext path, Redis network-isolation assumption, dead crypto code).
 - Device identifier documented as an opaque unique ID without
   generation-mechanism detail.
+
+- `spec/09-metadata-inventory.md` — field-level inventory of everything
+  the relay, push providers, and subprocessors can observe (audit
+  remediation roadmap item).
+- `audits/2026-12-self-audit.md` — added remediation status table.
