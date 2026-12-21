@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 — Draft
+
+- Initial protocol specification, written directly from production source.
+- Covers: identity bundles, `v2:`/`v2s:`/`v3:`/`v3s:`/`v2g:`/`v3g:`
+  envelopes, double-ratchet state machine, sealed sender, group sender
+  keys, call signaling handshake, per-file media encryption, and the
+  relay transport/retention model.
+- Documents known limitations explicitly (no audit, pure-Dart KEM,
+  notification-preview path, legacy XOR layer).
