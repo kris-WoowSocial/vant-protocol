@@ -10,9 +10,9 @@
 ## 1. What Vant Chat is
 
 Vant Chat is a mobile messenger (iOS/Android) with a centralized relay.
-There are no user accounts: each *install* receives a random device
-identifier (a millisecond timestamp rendered as a decimal string) and
-establishes a per-device cryptographic identity. Contacts are added by
+There are no user accounts: each *install* receives a unique, opaque
+device identifier generated at first launch, and establishes a
+per-device cryptographic identity. Contacts are added by
 scanning a QR code or opening an invite link that carries the peer's
 device ID; there is no phone-number or email registration.
 

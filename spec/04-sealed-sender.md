@@ -133,11 +133,10 @@ way. The real sender is recoverable only by decrypting the envelope.
   stored artifacts* from sender attribution, not real-time traffic
   analysis.
 - **`body` preview bypasses the seal.** The notification-preview field is
-  client-supplied plaintext outside the envelope (§07.4). For text
-  messages this is the first ~100 characters of the plaintext, sent to
-  the relay and onward to FCM/APNs unless the recipient hides previews.
-  This is the single largest gap between "relay sees only ciphertext"
-  and reality.
+  client-supplied plaintext outside the envelope (§07.4) — the primary
+  exception to the ciphertext-only rule. For text messages this is the
+  first ~100 characters of the plaintext, sent to the relay and onward
+  to FCM/APNs unless the recipient hides previews.
 - First-contact messages to peers without pinned bundles use unsealed
   `v2:`/`v3:` and do expose `senderDeviceId` at transport.
 - The seal is unauthenticated-identity based: it proves "holder of the

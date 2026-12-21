@@ -98,8 +98,9 @@ push via **FCM (Android) or APNs (iOS)**:
 - `data` payload: message routing fields; for sealed messages only
   `{sealed:"true", messageId…}` — no sender fields.
 
-The `body` preview is the one place message plaintext transits the
-relay and Apple/Google infrastructure **by default**. It is:
+The `body` preview is the principal exception to the ciphertext-only
+rule: message plaintext transits the relay and Apple/Google
+infrastructure **by default**. It is:
 
 - capped at 100 chars, control characters stripped;
 - gated by the **recipient's** preference, not the sender's — a sender
