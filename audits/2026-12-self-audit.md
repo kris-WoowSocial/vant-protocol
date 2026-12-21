@@ -39,7 +39,7 @@ the primitives.
 
 ### F1 — CRITICAL — Notification preview sends plaintext through the relay and push providers
 
-**Status: OPEN (fix planned)**
+**Status: FIX IMPLEMENTED — ships with next client release**
 
 Every 1:1 text message includes a `body` field in the `send_message`
 socket payload containing the first ~100 characters of the plaintext
@@ -101,7 +101,7 @@ plainly.
 
 ### F4 — MEDIUM — ElastiCache/Redis has no AUTH or TLS configured
 
-**Status: OPEN — infrastructure verification needed**
+**Status: FIX READY — client supports AUTH/TLS via env; AWS-side enable pending**
 
 The message-queue Redis client connects without AUTH credentials or TLS
 (`elasticache.js`), relying entirely on VPC/subnet network isolation. If
@@ -127,7 +127,7 @@ true for messages sent after the E2EE rollout. Documented in
 
 ### F6 — MEDIUM — `secure_image_encryption.dart` is dead, broken code
 
-**Status: OPEN — cleanup planned**
+**Status: FIX IMPLEMENTED — dead code removed; ships with next client release**
 
 A media-encryption helper generates a fresh random key per encrypt call
 and a *different* fresh key per decrypt call, so it cannot round-trip.
@@ -156,6 +156,19 @@ longer than message ciphertext (45 hours). Tokens are routing
 identifiers, not content — disclosed in `spec/07-transport.md` §7.5.
 
 ---
+
+## 2a. Remediation status (updated 2026-12-21)
+
+| Finding | Severity | Status | Remediation |
+|---|---|---|---|
+| F1 plaintext preview | Critical | Fix implemented | `body` now carries a type label unless the sender explicitly opts in via a new "Share message previews" setting (default OFF). Ships with next client release. |
+| F2 key storage | High | Documented | Accurate wording published in spec + website. Hardware-backed key handles are a v2 roadmap item, not claimed today. |
+| F3 PQ scope | Medium | Documented | Claim scoped to v3 message sessions everywhere; call PQ is roadmap. |
+| F4 Redis AUTH/TLS | Medium | Fix ready | Client honors `ELASTICACHE_PASSWORD`/`ELASTICACHE_TLS`; enabling auth+transit on the replication group is an infra change pending. |
+| F5 legacy XOR | Medium | Documented | Decrypt-only path for pre-E2EE history; remote kill-switch planned. |
+| F6 dead crypto file | Medium | Fix implemented | Broken helper and its dead callers removed; ships with next client release. |
+| F7 stale premium claims | Low | Resolved | Removed from pricing page. |
+| F8 token TTLs | Low | Documented | Tokens are routing identifiers; TTL alignment planned. |
 
 ## 3. What was verified as sound
 
