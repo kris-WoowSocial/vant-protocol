@@ -39,7 +39,7 @@ the primitives.
 
 ### F1 — CRITICAL — Notification preview sends plaintext through the relay and push providers
 
-**Status: FIX IMPLEMENTED — ships with next client release**
+**Status: MITIGATED — opt-out control shipped (default remains ON)**
 
 Every 1:1 text message includes a `body` field in the `send_message`
 socket payload containing the first ~100 characters of the plaintext
@@ -60,9 +60,16 @@ previewed to a peer who hasn't opted out.
 literally true for message *content* on the default configuration. The
 relay and push providers can read message previews.
 
-**Recommended fix:** Send a type label (`"💬 Message"`) by default and
-make text previews strictly opt-in per-conversation. Tracked for the
-next client release; documented in `spec/07-transport.md` §7.4.
+**Remediation shipped (Dec 2026):** a per-sender "Share message previews
+in notifications" setting now controls whether `body` carries real text
+or a generic `💬 Message` label, capped at 100 characters. Strict mode
+forces previews off. **Default is ON** (product decision to preserve
+prior UX); users who want ciphertext-only previews can opt out.
+Residual exposure: on the default configuration the relay still sees
+preview text in memory and push providers receive it — identical to
+mainstream messengers' default behavior, but weaker than the ideal of
+opt-in. Tracked for a future default flip. See
+`spec/07-transport.md` §7.4.
 
 ---
 
@@ -101,14 +108,14 @@ plainly.
 
 ### F4 — MEDIUM — ElastiCache/Redis has no AUTH or TLS configured
 
-**Status: FIX READY — client supports AUTH/TLS via env; AWS-side enable pending**
+**Status: RESOLVED (2026-12-22)**
 
-The message-queue Redis client connects without AUTH credentials or TLS
-(`elasticache.js`), relying entirely on VPC/subnet network isolation. If
-the endpoint were reachable outside the private network, queued
-ciphertext and routing metadata would be exposed. Ciphertext remains
-confidential (keys never touch Redis), but this should be verified in
-the AWS console and ideally hardened with AUTH + in-transit encryption.
+The replication group now has **in-transit encryption required**
+(TLS 1.2+, `TransitEncryptionMode=required`) and an **AUTH token**
+enforced (`AuthTokenEnabled=true`, SET strategy). The server connects
+via `rediss://` with credentials from `ELASTICACHE_TLS` /
+`ELASTICACHE_PASSWORD` env vars — never hardcoded. Verified live:
+`Redis client connected` / `ready` in production logs.
 
 ---
 
@@ -127,13 +134,16 @@ true for messages sent after the E2EE rollout. Documented in
 
 ### F6 — MEDIUM — `secure_image_encryption.dart` is dead, broken code
 
-**Status: FIX IMPLEMENTED — dead code removed; ships with next client release**
+**Status: RESOLVED (2026-12)**
 
 A media-encryption helper generates a fresh random key per encrypt call
 and a *different* fresh key per decrypt call, so it cannot round-trip.
 It is referenced only by a legacy media path and is not on any live send
-route (the real path is `MediaCrypto`, per-file AES-256-GCM). Dead code
-that looks like crypto is a liability — scheduled for removal.
+route (the real path is `MediaCrypto`, per-file AES-256-GCM). The broken
+helper and its entire dead call chain (−1,639 lines:
+`secure_image_encryption.dart`, `media_service.dart`,
+`secure_image_picker.dart`, `image_message_bubble.dart`,
+`secure_image_viewer.dart`) were removed from the client.
 
 ---
 
@@ -156,19 +166,6 @@ longer than message ciphertext (45 hours). Tokens are routing
 identifiers, not content — disclosed in `spec/07-transport.md` §7.5.
 
 ---
-
-## 2a. Remediation status (updated 2026-12-21)
-
-| Finding | Severity | Status | Remediation |
-|---|---|---|---|
-| F1 plaintext preview | Critical | Mitigated | Opt-out "Share message previews" setting shipped (default ON by product decision; Strict mode forces off; 100-char cap). Residual: previews still plaintext by default — documented openly. |
-| F2 key storage | High | Documented | Accurate wording published in spec + website. Hardware-backed key handles are a v2 roadmap item, not claimed today. |
-| F3 PQ scope | Medium | Documented | Claim scoped to v3 message sessions everywhere; call PQ is roadmap. |
-| F4 Redis AUTH/TLS | Medium | **Resolved** | TLS required + AUTH token enforced on `vant-redis-cluster` (2026-12-22); server connects via `rediss://` with env-var credentials. Verified in production. |
-| F5 legacy XOR | Medium | Documented | Decrypt-only path for pre-E2EE history; remote kill-switch planned. |
-| F6 dead crypto file | Medium | **Resolved** | Broken helper + dead call chain removed (−1,639 lines); ships with next client release. |
-| F7 stale premium claims | Low | Resolved | Removed from pricing page. |
-| F8 token TTLs | Low | Documented | Tokens are routing identifiers; TTL alignment planned. |
 
 ## 3. What was verified as sound
 
