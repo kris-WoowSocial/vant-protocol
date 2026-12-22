@@ -161,12 +161,12 @@ identifiers, not content — disclosed in `spec/07-transport.md` §7.5.
 
 | Finding | Severity | Status | Remediation |
 |---|---|---|---|
-| F1 plaintext preview | Critical | Fix implemented | `body` now carries a type label unless the sender explicitly opts in via a new "Share message previews" setting (default OFF). Ships with next client release. |
+| F1 plaintext preview | Critical | Mitigated | Opt-out "Share message previews" setting shipped (default ON by product decision; Strict mode forces off; 100-char cap). Residual: previews still plaintext by default — documented openly. |
 | F2 key storage | High | Documented | Accurate wording published in spec + website. Hardware-backed key handles are a v2 roadmap item, not claimed today. |
 | F3 PQ scope | Medium | Documented | Claim scoped to v3 message sessions everywhere; call PQ is roadmap. |
-| F4 Redis AUTH/TLS | Medium | Fix ready | Client honors `ELASTICACHE_PASSWORD`/`ELASTICACHE_TLS`; enabling auth+transit on the replication group is an infra change pending. |
+| F4 Redis AUTH/TLS | Medium | **Resolved** | TLS required + AUTH token enforced on `vant-redis-cluster` (2026-12-22); server connects via `rediss://` with env-var credentials. Verified in production. |
 | F5 legacy XOR | Medium | Documented | Decrypt-only path for pre-E2EE history; remote kill-switch planned. |
-| F6 dead crypto file | Medium | Fix implemented | Broken helper and its dead callers removed; ships with next client release. |
+| F6 dead crypto file | Medium | **Resolved** | Broken helper + dead call chain removed (−1,639 lines); ships with next client release. |
 | F7 stale premium claims | Low | Resolved | Removed from pricing page. |
 | F8 token TTLs | Low | Documented | Tokens are routing identifiers; TTL alignment planned. |
 
